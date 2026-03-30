@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamFlix - Movie Detail</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="Logo SPU SIT_White.png" alt="logo" style="height:50px;">
+      <span style="color:red; font-weight:bold; margin-left:10px;">StreamFlix</span>
+    </a>
+
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <ul class="navbar-nav ms-4">
+    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+    <li class="nav-item"><a class="nav-link" href="movies.html">ภาพยนตร์</a></li>
+    <li class="nav-item"><a class="nav-link" href="series.html">ซีรีย์</a></li>
+    <li class="nav-item"><a class="nav-link" href="popular.html">ยอดนิยม</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อ</a></li>
+    <li class="nav-item"><a class="nav-link" href="members.html">สมาชิก</a></li>
+</ul>
+
+<a href="login.html" class="login-btn">เข้าสู่ระบบ</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="detail-hero" id="detailHero">
+    <div class="detail-overlay"></div>
+
+    <div class="container-fluid detail-content">
+      <div class="row align-items-start g-5">
+      <div class="col-lg-4">
+          <div class="detail-poster">
+            <img id="moviePoster" src="" alt="Movie Poster">
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <span class="detail-badge" id="movieStudio">MOVIE DETAIL</span>
+          <h1 id="movieTitle">Movie Title</h1>
+
+          <div class="detail-meta">
+            <span id="movieRating">★ 0.0</span>
+            <span id="movieYear">0000</span>
+            <span id="movieDuration">0 นาที</span>
+            <span id="movieGenre1">ประเภท 1</span>
+            <span id="movieGenre2">ประเภท 2</span>
+          </div>
+
+          <p class="detail-description" id="movieDescription">
+            รายละเอียดภาพยนตร์
+          </p>
+
+          <div class="detail-buttons">
+            <a href="#" class="btn btn-watch trailer-btn" id="watchTrailerBtn" data-video="">▶ ดูตัวอย่าง</a>
+            <a href="movies.html" class="btn btn-more">← กลับไปหน้าภาพยนตร์</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-info-section">
+    <div class="container-fluid">
+      <div class="row g-4">
+        <div class="col-lg-8"><div class="row align-items-center g-5"></div>
+          <div class="detail-info-box">
+            <h3>เรื่องย่อ</h3>
+            <p id="movieStory"></p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="detail-info-box">
+            <h3>ข้อมูลภาพยนตร์</h3>
+            <ul class="detail-list">
+              <li><strong>ชื่อเรื่อง:</strong> <span id="infoTitle"></span></li>
+              <li><strong>ปีที่ออกฉาย:</strong> <span id="infoYear"></span></li>
+              <li><strong>ประเภท:</strong> <span id="infoGenre"></span></li>
+              <li><strong>ความยาว:</strong> <span id="infoDuration"></span></li>
+              <li><strong>ผู้กำกับ:</strong> <span id="infoDirector"></span></li>
+              <li><strong>คะแนน:</strong> <span id="infoScore"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="trailerModal" class="trailer-modal">
+    <div class="trailer-modal-content">
+      <button id="closeTrailer" class="close-trailer">&times;</button>
+      <div class="trailer-video-box">
+        <iframe
+          id="trailerFrame"
+          src=""
+          title="Movie Trailer"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 StreamFlix |
+  </footer>
+
+  <script>
+  const movieData = {
+    avatar: {
+  title: "Avatar",
+  studio: "20TH CENTURY STUDIOS",
+  rating: "★ 8.5",
+  year: "2009",
+  duration: "162 นาที",
+  genre1: "แฟนตาซี",
+  genre2: "ผจญภัย",
+  genre: "แฟนตาซี / ผจญภัย",
+  director: "James Cameron",
+  score: "8.5 / 10",
+  poster: "https://image.tmdb.org/t/p/original/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg",
+ background: "https://image.tmdb.org/t/p/original/6EiRUJpuoeQPghrs3YNktfnqOVh.jpg",
+  trailer: "https://www.youtube.com/embed/5PSNL1qE6VY",
+  description: "ภาพยนตร์แฟนตาซีผจญภัยสุดยิ่งใหญ่ที่พาผู้ชมเข้าสู่โลก Pandora อันตระการตา พร้อมเรื่องราวการต่อสู้ ความรัก และการปกป้องธรรมชาติ",
+  story: "Jake Sully อดีตนาวิกโยธินได้รับโอกาสเดินทางไปยังดาว Pandora ผ่านร่าง Avatar เพื่อติดต่อกับชนเผ่า Na’vi แต่เมื่อเขาได้สัมผัสกับโลกใหม่และผู้คนที่นั่น เขาต้องเลือกระหว่างภารกิจของมนุษย์กับการปกป้องบ้านของผู้บริสุทธิ์ ภาพยนตร์เรื่องนี้โดดเด่นด้วยงานภาพที่ยิ่งใหญ่และการผจญภัยสุดตระการตา"
+},
+
+    endgame: {
+      title: "Avengers: Endgame",
+      studio: "MARVEL STUDIOS",
+      rating: "★ 8.9",
+      year: "2019",
+      duration: "181 นาที",
+      genre1: "แอ็กชัน",
+      genre2: "ซูเปอร์ฮีโร่",
+      genre: "แอ็กชัน / ซูเปอร์ฮีโร่",
+      director: "Anthony Russo, Joe Russo",
+      score: "8.9 / 10",
+      poster: "https://image.tmdb.org/t/p/original/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+      background: "https://image.tmdb.org/t/p/original/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg",
+      trailer: "https://www.youtube.com/embed/TcMBFSGVi1c",
+      description: "บทสรุปครั้งยิ่งใหญ่ของเหล่าซูเปอร์ฮีโร่ Marvel กับภารกิจครั้งสุดท้ายเพื่อกอบกู้จักรวาลจากความสูญเสียครั้งใหญ่",
+      story: "หลังจากเหตุการณ์ที่เปลี่ยนจักรวาลไปตลอดกาล เหล่า Avengers ที่เหลืออยู่ต้องรวมพลังกันอีกครั้งเพื่อหาทางแก้ไขสิ่งที่เกิดขึ้น และต่อสู้กับศัตรูที่แข็งแกร่งที่สุด ภาพยนตร์เรื่องนี้เต็มไปด้วยฉากแอ็กชันระดับมหากาพย์ ช่วงเวลาแห่งความเสียสละ และบทสรุปอันทรงพลังที่แฟน Marvel จดจำ"
+    },
+
+    interstellar: {
+      title: "Interstellar",
+      studio: "PARAMOUNT PICTURES",
+      rating: "★ 8.7",
+      year: "2014",
+      duration: "169 นาที",
+      genre1: "ไซไฟ",
+      genre2: "ดราม่า",
+      genre: "ไซไฟ / ดราม่า",
+      director: "Christopher Nolan",
+      score: "8.7 / 10",
+      poster: "https://image.tmdb.org/t/p/original/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+      background: "https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
+      trailer: "https://www.youtube.com/embed/zSWdZVtXT7E",
+      description: "ภาพยนตร์ไซไฟสุดลึกซึ้งที่ผสมผสานวิทยาศาสตร์ ความรัก และการเอาชีวิตรอดของมนุษยชาติไว้อย่างยิ่งใหญ่",
+      story: "เมื่อโลกกำลังเผชิญวิกฤตครั้งใหญ่ Cooper และทีมนักสำรวจต้องออกเดินทางผ่านหลุมหนอนในอวกาศเพื่อค้นหาดาวดวงใหม่สำหรับมนุษยชาติ ระหว่างภารกิจ เขาต้องเผชิญทั้งเวลา ความสูญเสีย และคำถามสำคัญเกี่ยวกับความหวังของเผ่าพันธุ์มนุษย์ นี่คือหนึ่งในภาพยนตร์ไซไฟที่ทรงพลังและลึกซึ้งที่สุด"
+    },
+
+    joker: {
+      title: "Joker",
+      studio: "DC / WARNER BROS.",
+      rating: "★ 8.4",
+      year: "2019",
+      duration: "122 นาที",
+      genre1: "อาชญากรรม",
+      genre2: "ดราม่า",
+      genre: "อาชญากรรม / ดราม่า",
+      director: "Todd Phillips",
+      score: "8.4 / 10",
+      poster: "https://image.tmdb.org/t/p/original/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+      background: "https://image.tmdb.org/t/p/original/n6bUvigpRFqSwmPp1m2YADdbRBc.jpg",
+      trailer: "https://www.youtube.com/embed/zAGVQLHvwOY",
+      description: "เรื่องราวต้นกำเนิดของวายร้ายผู้โด่งดังที่สุดคนหนึ่งในโลกภาพยนตร์ ผ่านมุมมองที่มืดหม่นและสะเทือนอารมณ์",
+      story: "Arthur Fleck ชายผู้มีชีวิตโดดเดี่ยวและถูกสังคมทอดทิ้ง ค่อยๆ ถูกผลักดันให้จมลึกลงสู่ความมืดในจิตใจ จนกลายเป็น Joker วายร้ายอันเป็นสัญลักษณ์ของความบ้าคลั่งและความเจ็บปวด ภาพยนตร์เรื่องนี้โดดเด่นด้วยการแสดงที่ทรงพลังและการเล่าเรื่องที่กดดันแต่ลึกซึ้ง"
+    },
+
+    johnwick: {
+      title: "John Wick",
+      studio: "LIONSGATE",
+      rating: "★ 8.1",
+      year: "2014",
+      duration: "101 นาที",
+      genre1: "แอ็กชัน",
+      genre2: "ระทึกขวัญ",
+      genre: "แอ็กชัน / ระทึกขวัญ",
+      director: "Chad Stahelski",
+      score: "8.1 / 10",
+      poster: "https://upload.wikimedia.org/wikipedia/en/9/98/John_Wick_TeaserPoster.jpg",
+      background: "https://image.tmdb.org/t/p/original/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg",
+      trailer: "https://www.youtube.com/embed/2AUmvWm5ZDQ",
+      description: "ภาพยนตร์แอ็กชันสุดเข้มข้นกับเรื่องราวการล้างแค้นของนักฆ่าระดับตำนานที่ทุกคนหวาดกลัว",
+      story: "John Wick อดีตนักฆ่าฝีมือฉกาจพยายามใช้ชีวิตอย่างสงบหลังสูญเสียภรรยา แต่เมื่อคนร้ายบุกเข้ามาทำลายสิ่งสำคัญชิ้นสุดท้ายที่เชื่อมโยงเขากับความรักในอดีต เขาจึงกลับเข้าสู่โลกแห่งความรุนแรงอีกครั้ง พร้อมปฏิบัติการล้างแค้นที่โหด ดุ และแม่นยำจนกลายเป็นตำนาน"
+    },
+
+    darkknight: {
+      title: "The Dark Knight",
+      studio: "DC / WARNER BROS.",
+      rating: "★ 9.0",
+      year: "2008",
+      duration: "152 นาที",
+      genre1: "แอ็กชัน",
+      genre2: "อาชญากรรม",
+      genre: "แอ็กชัน / อาชญากรรม",
+      director: "Christopher Nolan",
+      score: "9.0 / 10",
+      poster: "https://image.tmdb.org/t/p/original/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+      background: "https://image.tmdb.org/t/p/original/1hRoyzDtpgMU7Dz4JF22RANzQO7.jpg",
+      trailer: "https://www.youtube.com/embed/EXeTwQWrcwY",
+      description: "หนึ่งในภาพยนตร์ซูเปอร์ฮีโร่ที่ดีที่สุดตลอดกาล กับการเผชิญหน้าระหว่าง Batman และ Joker ที่เข้มข้นจนกลายเป็นตำนาน",
+      story: "Batman เดินหน้าปราบปรามอาชญากรรมใน Gotham อย่างจริงจัง แต่การมาถึงของ Joker วายร้ายผู้ไร้กฎเกณฑ์ ทำให้เมืองทั้งเมืองตกอยู่ในความโกลาหล เขาต้องเผชิญกับคำถามเรื่องความยุติธรรม ศีลธรรม และราคาที่ต้องจ่ายในการเป็นผู้พิทักษ์เมือง ภาพยนตร์เรื่องนี้โดดเด่นทั้งด้านบท ภาพ และการแสดง"
+    },
+
+ spiderman: {
+  title: "Spider-Man: No Way Home",
+  studio: "MARVEL STUDIOS",
+  rating: "★ 8.3",
+  year: "2021",
+  duration: "148 นาที",
+  genre1: "แอคชั่น",
+  genre2: "ซูเปอร์ฮีโร่",
+  genre: "แอคชั่น / ซูเปอร์ฮีโร่",
+  director: "Jon Watts",
+  score: "8.3 / 10",
+
+  poster: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+
+  background: "https://image.tmdb.org/t/p/original/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
+
+  trailer: "https://www.youtube.com/embed/JfVOs4VSpmA",
+
+  description: "Spider-Man ต้องเผชิญกับศัตรูจากหลายจักรวาล",
+
+  story: `เมื่อความลับของ Spider-Man ถูกเปิดเผย Peter Parker ขอความช่วยเหลือจาก Doctor Strange แต่เวทมนตร์เกิดผิดพลาด
+
+ทำให้ศัตรูจากจักรวาลอื่นหลุดเข้ามา เขาต้องเผชิญหน้ากับภัยครั้งใหญ่ที่สุด และยอมเสียสละเพื่อปกป้องทุกคน`
+},
+    parasite: {
+      title: "Parasite",
+      studio: "CJ ENTERTAINMENT",
+      rating: "★ 8.6",
+      year: "2019",
+      duration: "132 นาที",
+      genre1: "ระทึกขวัญ",
+      genre2: "ดราม่า",
+      genre: "ระทึกขวัญ / ดราม่า",
+      director: "Bong Joon-ho",
+      score: "8.6 / 10",
+      poster: "https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+      background: "https://image.tmdb.org/t/p/original/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg",
+      trailer: "https://www.youtube.com/embed/5xH0HfJHsaY",
+      description: "ภาพยนตร์ดราม่าระทึกขวัญที่เฉียบคมและทรงพลัง สะท้อนความเหลื่อมล้ำทางชนชั้นได้อย่างแสบสัน",
+      story: "ครอบครัวยากจนตระกูล Kim ค่อยๆ แทรกซึมเข้าไปทำงานในบ้านของครอบครัว Park ผู้มั่งคั่งทีละคน ด้วยแผนการที่แนบเนียน แต่เมื่อความลับและความจริงเริ่มเผยออกมา ทุกอย่างก็เปลี่ยนเป็นความตึงเครียดที่คาดไม่ถึง Parasite คือภาพยนตร์ที่ผสมทั้งอารมณ์ขัน ความระทึก และการเสียดสีสังคมได้อย่างยอดเยี่ยม"
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const movieKey = params.get("movie") || "endgame";
+  const movie = movieData[movieKey] || movieData.endgame;
+
+  document.title = "StreamFlix - " + movie.title;
+  document.getElementById("movieStudio").textContent = movie.studio;
+  document.getElementById("movieTitle").textContent = movie.title;
+  document.getElementById("movieRating").textContent = movie.rating;
+  document.getElementById("movieYear").textContent = movie.year;
+  document.getElementById("movieDuration").textContent = movie.duration;
+  document.getElementById("movieGenre1").textContent = movie.genre1;
+  document.getElementById("movieGenre2").textContent = movie.genre2;
+  document.getElementById("movieDescription").textContent = movie.description;
+  document.getElementById("movieStory").textContent = movie.story;
+  document.getElementById("infoTitle").textContent = movie.title;
+  document.getElementById("infoYear").textContent = movie.year;
+  document.getElementById("infoGenre").textContent = movie.genre;
+  document.getElementById("infoDuration").textContent = movie.duration;
+  document.getElementById("infoDirector").textContent = movie.director;
+  document.getElementById("infoScore").textContent = movie.score;
+  document.getElementById("moviePoster").src = movie.poster;
+  document.getElementById("moviePoster").alt = movie.title;
+  document.getElementById("watchTrailerBtn").dataset.video = movie.trailer;
+
+ document.getElementById("detailHero").style.backgroundImage =
+"linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('" + movie.background + "')";
+  document.getElementById("detailHero").style.backgroundPosition = "center";
+  document.getElementById("detailHero").style.backgroundSize = "cover";
+  document.getElementById("detailHero").style.backgroundRepeat = "no-repeat";
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ - StreamFlix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.78), rgba(0,0,0,0.45)),
+        url("https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg") center/cover no-repeat;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(10, 10, 10, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 36px 30px;
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ff1f1f;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      margin-top: 8px;
+      color: #cfcfcf;
+      font-size: 14px;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #e8e8e8;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: 0.25s ease;
+    }
+
+    .form-control::placeholder {
+      color: #a9a9a9;
+    }
+
+    .form-control:focus {
+      border-color: #e50914;
+      box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.18);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      font-size: 13px;
+      color: #cfcfcf;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remember input {
+      accent-color: #e50914;
+    }
+
+    .forgot {
+      color: #ff4d4d;
+      text-decoration: none;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      background: #e50914;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .login-btn:hover {
+      background: #b00610;
+      transform: translateY(-1px);
+    }
+
+    .extra {
+      text-align: center;
+      margin-top: 18px;
+      color: #c8c8c8;
+      font-size: 14px;
+    }
+
+    .extra a {
+      color: #ff4d4d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .extra a:hover {
+      text-decoration: underline;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 18px;
+      width: 100%;
+      text-align: center;
+      color: #cfcfcf;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-home:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <div class="brand">
+      <h1>StreamFlix</h1>
+      <p>เข้าสู่ระบบเพื่อดูหนังและจัดการรายการโปรดของคุณ</p>
+    </div>
+
+    <h2>เข้าสู่ระบบ</h2>
+
+    <form>
+      <div class="form-group">
+        <label for="username">ชื่อผู้ใช้</label>
+        <input id="username" type="text" class="form-control" placeholder="กรอกชื่อผู้ใช้">
+      </div>
+
+      <div class="form-group">
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password" class="form-control" placeholder="กรอกรหัสผ่าน">
+      </div>
+
+      <div class="form-row">
+        <label class="remember">
+          <input type="checkbox">
+          <span>จดจำฉันไว้</span>
+        </label>
+        <a href="#" class="forgot">ลืมรหัสผ่าน?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="extra">
+      ยังไม่มีบัญชี? <a href="#">สมัครสมาชิก</a>
+    </div>
+
+    <a href="index.html" class="back-home">← กลับหน้าแรก</a>
+  </div>
+
+</body>
+</html>
+
+<head>
+  
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      color: #fff;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(255,0,0,0.08), transparent 40%),
+        radial-gradient(circle at bottom, rgba(255,0,0,0.05), transparent 40%);
+      pointer-events: none;
+    }
+
+    .login-box {
+      background: rgba(0,0,0,0.85);
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<script src="script.js"></script>

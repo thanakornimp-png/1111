@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamFlix - สมาชิก</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="Logo SPU SIT_White.png" alt="logo" style="height:50px;">
+      <span style="color:red; font-weight:bold; margin-left:10px;">StreamFlix</span>
+    </a>
+
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+     <ul class="navbar-nav ms-4">
+        <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+        <li class="nav-item"><a class="nav-link" href="movies.html">ภาพยนตร์</a></li>
+        <li class="nav-item"><a class="nav-link" href="series.html">ซีรีย์</a></li>
+        <li class="nav-item"><a class="nav-link" href="popular.html">ยอดนิยม</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อ</a></li>
+        <li class="nav-item"><a class="nav-link" href="members.html">สมาชิก</a></li>
+    </ul>
+
+    <!-- ปุ่มอยู่ตรงนี้ -->
+    <a href="login.html" class="login-btn ms-auto">เข้าสู่ระบบ</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="members-hero-pro">
+    <div class="members-hero-pro-overlay"></div>
+    <div class="container-fluid members-hero-pro-content">
+      <span class="hero-badge">OUR TEAM</span>
+      <h1>สมาชิกของเรา</h1>
+      <p>
+        ทีมผู้พัฒนาเว็บไซต์ StreamFlix ที่ร่วมกันออกแบบและสร้างประสบการณ์การใช้งาน
+        ในสไตล์แพลตฟอร์มภาพยนตร์ระดับพรีเมียม
+      </p>
+    </div>
+  </section>
+
+  <section class="members-pro-section">
+    <div class="container-fluid">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">ทีมผู้จัดทำ</h2>
+          <p class="section-subtitle">คลิกที่การ์ดเพื่อดูข้อมูลสมาชิก</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="member-pro-card" data-bs-toggle="modal" data-bs-target="#memberModal1">
+            <div class="member-pro-image">
+              <img src="S__44335106.jpg" alt="member1">
+            </div>
+            <div class="member-pro-info">
+              <h5>Thanadon Somjit</h5>
+              <p class="member-nickname">ชื่อเล่น: ที</p>
+              <p class="member-id">รหัสนักศึกษา: 68053970</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="member-pro-card" data-bs-toggle="modal" data-bs-target="#memberModal2">
+            <div class="member-pro-image">
+              <img src="S__157310979.jpg" alt="member2">
+            </div>
+            <div class="member-pro-info">
+              <h5>Thanakorn Impheng</h5>
+              <p class="member-nickname">ชื่อเล่น: อาร์ม</p>
+              <p class="member-id">รหัสนักศึกษา: 68053993</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="member-pro-card" data-bs-toggle="modal" data-bs-target="#memberModal3">
+            <div class="member-pro-image">
+              <img src="S__10158085.jpg" alt="member3">
+            </div>
+            <div class="member-pro-info">
+              <h5>Phuwamin Wattanasan</h5>
+              <p class="member-nickname">ชื่อเล่น: โอ็ต</p>
+              <p class="member-id">รหัสนักศึกษา: 68051627</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="member-pro-card" data-bs-toggle="modal" data-bs-target="#memberModal4">
+            <div class="member-pro-image">
+              <img src="S__10158082.jpg" alt="member4">
+            </div>
+            <div class="member-pro-info">
+              <h5>Ariwit Triwittyakul</h5>
+              <p class="member-nickname">ชื่อเล่น: ปาล์ม</p>
+              <p class="member-id">รหัสนักศึกษา:  68025752</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 StreamFlix |
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const revealItems = document.querySelectorAll('.reveal-item');
+
+    function revealOnScroll() {
+      revealItems.forEach(item => {
+        const itemTop = item.getBoundingClientRect().top;
+        const triggerBottom = window.innerHeight - 80;
+
+        if (itemTop < triggerBottom) {
+          item.classList.add('show');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
